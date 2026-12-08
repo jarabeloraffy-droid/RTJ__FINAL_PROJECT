@@ -133,7 +133,15 @@ else:
         'PORT': os.environ.get('TEACHER_DB_PORT', '5432'),
     }
 
-DATABASE_ROUTERS = ['student_information_system.db_router.TeacherDatabaseRouter']
+# Render supplies one DATABASE_URL for this combined app. When both aliases
+# point to the same physical database, use Django's default connection for
+# both apps so the shared django_migrations table cannot mark teacher schema
+# changes as applied without creating their tables. Keep the router when the
+# local configuration uses two separate databases.
+SHARED_TEACHER_DATABASE = bool(
+    DATABASE_URL and (not os.environ.get('TEACHER_DATABASE_URL') or TEACHER_DATABASE_URL == DATABASE_URL)
+)
+DATABASE_ROUTERS = [] if SHARED_TEACHER_DATABASE else ['student_information_system.db_router.TeacherDatabaseRouter']
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
