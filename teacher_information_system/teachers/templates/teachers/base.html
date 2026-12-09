@@ -125,7 +125,7 @@
             <nav class="side-navigation" aria-label="Main navigation">
                 <p class="side-label">WORKSPACE</p>
                 <a class="side-link" href="/"><span class="side-link-number">00</span>Overview</a>
-                <a class="side-link" href="/students/"><span class="side-link-number">01</span>Students</a>
+                <a class="side-link" href="/students/list/"><span class="side-link-number">01</span>Students</a>
                 <a class="side-link {% if request.resolver_match.url_name == 'teacher_list' or request.resolver_match.url_name == 'teacher_create' or request.resolver_match.url_name == 'teacher_update' or request.resolver_match.url_name == 'teacher_delete' %}is-current{% endif %}" href="{% url 'teacher_list' %}"><span class="side-link-number">02</span>Teachers</a>
             </nav>
             <div class="header-actions"><span class="header-note">{% block header_note %}Teacher records{% endblock %}</span></div>
