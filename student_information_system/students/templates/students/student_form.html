@@ -4,74 +4,102 @@
 
 {% block content %}
 <div class="container mt-4 student-form-page-content">
-    <section class="page-heading form-page-heading">
+    <a href="{% url 'student_list' %}" class="student-form-back"><span aria-hidden="true">←</span> Student directory</a>
+
+    <section class="student-editor-heading">
         <div>
-            <p class="eyebrow">STUDENT DIRECTORY</p>
+            <p class="eyebrow">STUDENT DIRECTORY <span>/</span> RECORD DETAILS</p>
             <h1>{{ title|default:"Add Student" }}</h1>
             <p class="page-description">
                 {% if title == "Update Student" %}
-                    Update the student details below.
+                    Review and update the student information below.
                 {% else %}
-                    Fill in the details below to register a new student.
+                    Enter the details to add a student to the directory.
                 {% endif %}
             </p>
         </div>
-        <div class="page-heading-actions">
-            <a href="{% url 'student_list' %}" class="btn btn-secondary">Back to List</a>
-            <button type="submit" form="student-form" class="btn btn-primary">Save Student</button>
-        </div>
+        <span class="editor-step"><span>01</span> STUDENT PROFILE</span>
     </section>
 
-    <form id="student-form" class="student-form" method="POST">
+    <form id="student-form" class="student-form student-editor" method="POST">
         {% csrf_token %}
+        <div class="editor-section-heading">
+            <span class="editor-section-icon" aria-hidden="true">01</span>
+            <div><h2>Personal information</h2><p>Enter the student's name and contact details.</p></div>
+        </div>
 
         <div class="student-form-grid">
             <div class="form-field">
-                <label for="{{ form.last_name.id_for_label }}">Last Name<span class="required-mark">*</span></label>
-                {{ form.last_name }}
-                {{ form.last_name.errors }}
+                <label for="{{ form.first_name.id_for_label }}">First name<span class="required-mark">*</span></label>
+                {{ form.first_name }}{{ form.first_name.errors }}
             </div>
             <div class="form-field">
-                <label for="{{ form.first_name.id_for_label }}">First Name<span class="required-mark">*</span></label>
-                {{ form.first_name }}
-                {{ form.first_name.errors }}
+                <label for="{{ form.last_name.id_for_label }}">Last name<span class="required-mark">*</span></label>
+                {{ form.last_name }}{{ form.last_name.errors }}
             </div>
             <div class="form-field">
-                <label for="{{ form.middle_name.id_for_label }}">Middle Name <span class="optional-mark">Optional</span></label>
-                {{ form.middle_name }}
-                {{ form.middle_name.errors }}
+                <label for="{{ form.middle_name.id_for_label }}">Middle name <span class="optional-mark">Optional</span></label>
+                {{ form.middle_name }}{{ form.middle_name.errors }}
             </div>
             <div class="form-field">
-                <label for="{{ form.age.id_for_label }}">Age<span class="required-mark">*</span></label>
-                {{ form.age }}
-                {{ form.age.errors }}
-            </div>
-            <div class="form-field">
-                <label for="{{ form.course.id_for_label }}">Course<span class="required-mark">*</span></label>
-                {{ form.course }}
-                {{ form.course.errors }}
-            </div>
-            <div class="form-field">
-                <label for="{{ form.email.id_for_label }}">Email<span class="required-mark">*</span></label>
-                {{ form.email }}
-                {{ form.email.errors }}
-            </div>
-            <div class="form-field">
-                <label for="{{ form.year_level.id_for_label }}">Year Level<span class="required-mark">*</span></label>
-                {{ form.year_level }}
-                {{ form.year_level.errors }}
-            </div>
-            <div class="form-field">
-                <label for="{{ form.student_id.id_for_label }}">Student ID<span class="required-mark">*</span></label>
-                {{ form.student_id }}
-                {{ form.student_id.errors }}
+                <label for="{{ form.email.id_for_label }}">Email address<span class="required-mark">*</span></label>
+                {{ form.email }}{{ form.email.errors }}
             </div>
         </div>
 
-        <div class="student-form-actions">
-            <button type="submit" class="btn btn-primary">Save Student</button>
+        <div class="editor-section-heading editor-section-spaced">
+            <span class="editor-section-icon" aria-hidden="true">02</span>
+            <div><h2>Academic information</h2><p>Add the student's course, level, and identification.</p></div>
+        </div>
+        <div class="student-form-grid">
+            <div class="form-field">
+                <label for="{{ form.student_id.id_for_label }}">Student ID<span class="required-mark">*</span></label>
+                {{ form.student_id }}{{ form.student_id.errors }}
+            </div>
+            <div class="form-field">
+                <label for="{{ form.course.id_for_label }}">Course<span class="required-mark">*</span></label>
+                {{ form.course }}{{ form.course.errors }}
+            </div>
+            <div class="form-field">
+                <label for="{{ form.year_level.id_for_label }}">Year level<span class="required-mark">*</span></label>
+                {{ form.year_level }}{{ form.year_level.errors }}
+            </div>
+            <div class="form-field">
+                <label for="{{ form.age.id_for_label }}">Age<span class="required-mark">*</span></label>
+                {{ form.age }}{{ form.age.errors }}
+            </div>
+        </div>
+
+        <div class="student-form-actions editor-actions">
             <a href="{% url 'student_list' %}" class="btn btn-secondary">Cancel</a>
+            <button type="submit" class="btn btn-primary">Save Student <span aria-hidden="true">→</span></button>
         </div>
     </form>
 </div>
+<style>
+    .student-form-page-content { max-width: 1000px; }
+    .student-form-back { display: inline-flex; align-items: center; gap: .5rem; margin: 0 0 1.5rem; color: #65738c; font-size: .84rem; font-weight: 650; text-decoration: none; }
+    .student-form-back:hover { color: #425bd4; }
+    .student-form-back span { font-size: 1.1rem; }
+    .student-editor-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+    .student-editor-heading .eyebrow span { padding: 0 .35rem; color: #aab7d1; }
+    .student-editor-heading h1 { margin: 0; color: #17253d; font-size: clamp(2rem, 4vw, 2.7rem); font-weight: 750; letter-spacing: -.055em; }
+    .student-editor-heading .page-description { margin-top: .5rem; }
+    .editor-step { display: inline-flex; align-items: center; gap: .55rem; margin-bottom: .25rem; color: #718096; font-size: .62rem; font-weight: 800; letter-spacing: .1em; white-space: nowrap; }
+    .editor-step span, .editor-section-icon { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: .65rem; background: #edf2ff; color: #425bd4; font-size: .68rem; font-weight: 800; }
+    form.student-editor { max-width: none; margin: 0; padding: clamp(1.2rem, 3vw, 2rem); border-color: #e2e8f0; border-radius: 1rem; box-shadow: 0 14px 36px rgb(25 42 76 / 6%); }
+    .editor-section-heading { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.25rem; }
+    .editor-section-heading h2 { margin: 0; color: #17253d; font-size: 1rem; font-weight: 750; }
+    .editor-section-heading p { margin: .2rem 0 0; color: #8792a4; font-size: .77rem; }
+    .editor-section-spaced { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid #e9edf4; }
+    .student-editor .student-form-grid { row-gap: 1.1rem; }
+    .student-editor .form-field label { color: #34425a; font-size: .82rem; }
+    .student-editor .form-control, .student-editor .form-select { min-height: 2.9rem; padding: .65rem .8rem; border-color: #dfe5ef; border-radius: .65rem; background-color: #fbfcfe; font-size: .86rem; }
+    .student-editor .form-control:focus, .student-editor .form-select:focus { border-color: #8093ef; background: #fff; box-shadow: 0 0 0 .2rem rgb(66 91 212 / 12%); }
+    .student-editor .errorlist { margin: .35rem 0 0; padding: 0; color: #c43d55; font-size: .75rem; list-style: none; }
+    .student-editor .editor-actions { justify-content: flex-end; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #e9edf4; }
+    .editor-actions .btn { min-width: 130px; min-height: 2.7rem; }
+    .editor-actions .btn-primary span { margin-left: .3rem; }
+    @media (max-width: 575.98px) { .student-editor-heading { align-items: flex-start; flex-direction: column; } .editor-step { margin: 0; } .student-editor .student-form-grid { grid-template-columns: 1fr; } .student-editor .editor-actions { flex-direction: column-reverse; } .editor-actions .btn { width: 100%; } }
+</style>
 {% endblock %}

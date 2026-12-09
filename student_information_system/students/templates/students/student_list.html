@@ -200,4 +200,29 @@
     </div>
 </div>
 {% if show_add_modal %}<script>document.addEventListener('DOMContentLoaded', function () { bootstrap.Modal.getOrCreateInstance(document.getElementById('addStudentModal')).show(); });</script>{% endif %}
+<style>
+    .container.mt-4:has(> .summary-grid) { padding-top: 1.5rem; }
+    .container.mt-4:has(> .summary-grid) > .page-heading { position: relative; overflow: hidden; align-items: center; margin-bottom: 1.3rem; padding: 1.8rem; border: 1px solid #e2e8f0; border-radius: 1.1rem; background: linear-gradient(115deg, #fff 0%, #f1f4ff 100%); box-shadow: 0 12px 32px rgb(25 42 76 / 5%); }
+    .container.mt-4:has(> .summary-grid) > .page-heading::after { position: absolute; top: -4.5rem; right: 10rem; width: 13rem; height: 13rem; border: 1px solid rgb(66 91 212 / 9%); border-radius: 50%; box-shadow: 0 0 0 1.5rem rgb(66 91 212 / 3%), 0 0 0 3rem rgb(66 91 212 / 2%); content: ""; pointer-events: none; }
+    .container.mt-4:has(> .summary-grid) .page-heading > div, .container.mt-4:has(> .summary-grid) .add-student-button { position: relative; z-index: 1; }
+    .container.mt-4:has(> .summary-grid) .page-heading h1 { font-size: clamp(2rem, 4vw, 2.65rem); }
+    .container.mt-4:has(> .summary-grid) .summary-card { min-height: 132px; padding: 1.25rem 1.35rem; border-radius: 1rem; box-shadow: 0 8px 24px rgb(25 42 76 / 4%); }
+    .container.mt-4:has(> .summary-grid) .summary-card strong { font-size: 2rem; }
+    .container.mt-4:has(> .summary-grid) .filter-panel { gap: .75rem; padding: 1rem !important; box-shadow: 0 8px 24px rgb(25 42 76 / 4%); }
+    .container.mt-4:has(> .summary-grid) .records-panel { border-radius: 1rem; box-shadow: 0 10px 28px rgb(25 42 76 / 5%); }
+    .container.mt-4:has(> .summary-grid) .records-heading { padding: 1.25rem 1.4rem; }
+    .container.mt-4:has(> .summary-grid) .records-heading h2 { font-size: .76rem; letter-spacing: .12em; }
+    .container.mt-4:has(> .summary-grid) .table { font-size: .82rem; }
+    .container.mt-4:has(> .summary-grid) .table thead th { padding-top: .9rem; padding-bottom: .9rem; background: #f4f6fb; }
+    .container.mt-4:has(> .summary-grid) .table tbody tr { border-top: 1px solid #edf0f5; }
+    .container.mt-4:has(> .summary-grid) .student-id-cell { color: #425bd4; font-weight: 800; }
+    .container.mt-4:has(> .summary-grid) .action-cell .btn { min-width: 3.7rem; }
+    .container.mt-4:has(> .summary-grid) .pagination { gap: .2rem; }
+    .container.mt-4:has(> .summary-grid) .page-link { border: 1px solid transparent; }
+    #addStudentModal .modal-content { overflow: hidden; border: 0; border-radius: 1rem; box-shadow: 0 24px 70px rgb(23 37 61 / 22%); }
+    #addStudentModal .modal-header, #addStudentModal .modal-footer { border-color: #e9edf4; }
+    #addStudentModal .modal-title { color: #17253d; font-weight: 750; }
+    #addStudentModal .modal-body { padding-top: 1.4rem; padding-bottom: 1.4rem; }
+    @media (max-width: 767.98px) { .container.mt-4:has(> .summary-grid) > .page-heading { padding: 1.35rem; } .container.mt-4:has(> .summary-grid) > .page-heading::after { right: -5rem; } .container.mt-4:has(> .summary-grid) .add-student-button { align-self: flex-start; } }
+</style>
 {% endblock %}
