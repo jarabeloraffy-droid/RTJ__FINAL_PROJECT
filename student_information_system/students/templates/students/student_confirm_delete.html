@@ -9,49 +9,49 @@
     </div>
 
     <section class="delete-card" aria-labelledby="delete-title">
-        <div class="delete-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 13h11l1-13M9 7V4h6v3"></path></svg>
-        </div>
-        <p class="eyebrow">STUDENT DIRECTORY</p>
-        <h1 id="delete-title">Delete this student?</h1>
-        <p class="delete-intro">This will permanently remove the student record. Make sure you have selected the right person.</p>
+        <div class="delete-warning-band"><span class="delete-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M5.5 7l1 13h11l1-13M9 7V4h6v3"></path></svg></span><span>PERMANENT ACTION</span></div>
+        <div class="delete-card-content">
+            <p class="eyebrow">STUDENT DIRECTORY</p>
+            <h1 id="delete-title">Delete student record</h1>
+            <p class="delete-intro">Are you sure you want to remove this student? The record will be permanently deleted.</p>
 
-        <div class="delete-student-summary">
-            <span class="delete-student-label">RECORD TO DELETE</span>
-            <strong>{{ student.first_name }} {{ student.middle_name|default_if_none:"" }} {{ student.last_name }}</strong>
-            <span class="delete-student-id">Student ID <b>{{ student.student_id }}</b></span>
-        </div>
+            <div class="delete-student-summary">
+                <span class="delete-student-label">STUDENT</span>
+                <strong>{{ student.first_name }} {{ student.middle_name|default_if_none:"" }} {{ student.last_name }}</strong>
+                <span class="delete-student-id">Student ID <b>{{ student.student_id }}</b></span>
+            </div>
 
-        <form id="delete-student-form" method="POST" class="delete-actions">
-            {% csrf_token %}
-            <a href="{% url 'student_list' %}" class="btn btn-secondary">Keep student</a>
-            <button type="submit" class="btn btn-danger">Delete student</button>
-        </form>
-        <p class="delete-footnote">This action cannot be undone.</p>
+            <form id="delete-student-form" method="POST" class="delete-actions">
+                {% csrf_token %}
+                <a href="{% url 'student_list' %}" class="btn btn-secondary">Cancel and keep record</a>
+                <button type="submit" class="btn btn-danger">Delete record</button>
+            </form>
+        </div>
     </section>
 </div>
 <style>
-    .student-form-page-content { max-width: 920px; }
-    .delete-page-back { margin: 0 0 1.25rem; }
+    .student-form-page-content { max-width: 1000px; }
+    .delete-page-back { margin: 0 0 1rem; }
     .delete-back-link { display: inline-flex; align-items: center; gap: .5rem; color: #65738c; font-size: .85rem; font-weight: 650; text-decoration: none; }
     .delete-back-link:hover { color: #425bd4; }
     .delete-back-link span { font-size: 1.1rem; }
-    .delete-card { max-width: 610px; margin: 2rem auto 4rem; padding: clamp(1.5rem, 5vw, 2.75rem); border: 1px solid #e2e8f0; border-radius: 1.1rem; background: #fff; text-align: center; box-shadow: 0 18px 50px rgb(25 42 76 / 8%); }
-    .delete-icon { display: grid; width: 3.5rem; height: 3.5rem; place-items: center; margin: 0 auto 1.25rem; border-radius: 1rem; background: #fff0f1; color: #c43d55; }
+    .delete-card { max-width: 700px; margin: 1.5rem auto 4rem; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 1.1rem; background: #fff; box-shadow: 0 18px 50px rgb(25 42 76 / 8%); }
+    .delete-warning-band { display: flex; align-items: center; gap: .8rem; padding: 1rem clamp(1.3rem, 4vw, 2.2rem); border-bottom: 1px solid #f3d5d9; background: #fff7f7; color: #a93449; font-size: .65rem; font-weight: 800; letter-spacing: .13em; }
+    .delete-icon { display: grid; width: 2.5rem; height: 2.5rem; flex: 0 0 auto; place-items: center; border-radius: .75rem; background: #ffe8eb; color: #c43d55; }
     .delete-icon svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+    .delete-card-content { padding: clamp(1.4rem, 4vw, 2.2rem); }
     .delete-card .eyebrow { margin-bottom: .55rem; }
     .delete-card h1 { margin: 0; color: #17253d; font-size: clamp(1.7rem, 5vw, 2.15rem); font-weight: 750; letter-spacing: -.05em; }
-    .delete-intro { max-width: 410px; margin: .75rem auto 1.5rem; color: #718096; font-size: .9rem; line-height: 1.6; }
+    .delete-intro { margin: .65rem 0 1.4rem; color: #718096; font-size: .9rem; line-height: 1.6; }
     .delete-student-summary { display: grid; gap: .4rem; padding: 1.1rem 1.2rem; border: 1px solid #e2e8f0; border-radius: .8rem; background: #f7f9fc; text-align: left; }
     .delete-student-label { color: #8490a4; font-size: .6rem; font-weight: 800; letter-spacing: .13em; }
     .delete-student-summary strong { color: #17253d; font-size: 1.02rem; font-weight: 700; }
     .delete-student-id { color: #718096; font-size: .77rem; }
     .delete-student-id b { margin-left: .25rem; color: #425bd4; font-weight: 750; }
-    .delete-actions { display: flex; justify-content: center; gap: .7rem; margin-top: 1.4rem; }
-    .delete-actions .btn { min-width: 145px; }
+    .delete-actions { display: flex; justify-content: flex-end; gap: .7rem; margin-top: 1.4rem; }
+    .delete-actions .btn { min-width: 160px; }
     .delete-actions .btn-danger { border-color: #c43d55; background: #c43d55; }
     .delete-actions .btn-danger:hover { border-color: #a82e44; background: #a82e44; }
-    .delete-footnote { margin: 1rem 0 0; color: #9aa4b4; font-size: .72rem; }
     @media (max-width: 480px) { .delete-card { margin-top: 1rem; } .delete-actions { flex-direction: column-reverse; } .delete-actions .btn { width: 100%; } }
 </style>
 {% endblock %}

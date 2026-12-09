@@ -1,4 +1,4 @@
-# JDB Django
+# RTJ Django
 
 A Django portal for managing student and teacher records. Both apps run together in the student project; teacher records use a separate Django database alias that points to the same PostgreSQL database.
 
