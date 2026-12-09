@@ -12,7 +12,7 @@
         <span class="portal-status"><span></span> Campus records portal</span>
     </header>
 
-    <main class="portal-content">
+    <section class="portal-content">
         <section class="portal-intro" aria-labelledby="portal-title">
             <p class="portal-kicker"><span></span> INFORMATION SYSTEMS</p>
             <h1 id="portal-title">Your campus,<br><span>at a glance.</span></h1>
@@ -43,7 +43,7 @@
         </section>
 
         <footer class="portal-footer"><span>JDB CAMPUS SYSTEMS</span><span>INFORMATION, ORGANIZED.</span></footer>
-    </main>
+    </section>
 </div>
 <style>
     .portal-home { --portal-ink: #17253d; --portal-muted: #718096; --portal-line: #e2e8f0; --portal-accent: #425bd4; min-height: 100vh; background: #f5f7fb; color: var(--portal-ink); }
@@ -55,10 +55,10 @@
     .portal-brand-mark { display: grid; width: 2.35rem; height: 2.35rem; place-items: center; border-radius: .75rem; background: var(--portal-accent); color: white; font-size: .95rem; }
     .portal-status { display: inline-flex; align-items: center; gap: .55rem; color: var(--portal-muted); font-size: .78rem; }
     .portal-status > span, .portal-kicker > span { width: .48rem; height: .48rem; border-radius: 50%; background: #48a987; }
-    .portal-content { max-width: 1240px; margin: 0 auto; padding: clamp(3.5rem, 8vw, 6.5rem) 2rem 1.5rem; }
+    .portal-content { width: min(100%, 1240px); margin: 0 auto; padding: clamp(3.5rem, 8vw, 6.5rem) 2rem 1.5rem; }
     .portal-intro { max-width: 720px; }
     .portal-kicker { display: flex; align-items: center; gap: .6rem; margin: 0 0 1.1rem; color: var(--portal-muted); font-size: .67rem; font-weight: 800; letter-spacing: .15em; }
-    .portal-intro h1 { margin: 0; color: var(--portal-ink); font-size: clamp(3.2rem, 7vw, 5.8rem); font-weight: 750; line-height: .98; letter-spacing: -.065em; }
+    .portal-intro h1 { max-width: 760px; margin: 0; color: var(--portal-ink); font-size: clamp(3rem, 6vw, 5.1rem); font-weight: 750; line-height: .98; letter-spacing: -.065em; }
     .portal-intro h1 span { color: var(--portal-accent); }
     .portal-description { max-width: 420px; margin: 1.4rem 0 0; color: var(--portal-muted); font-size: 1rem; line-height: 1.7; }
     .portal-directory-section { margin-top: clamp(3.5rem, 7vw, 5.5rem); }
