@@ -79,7 +79,43 @@
     .directory-card-action span { font-size: 1.1rem; transition: transform .18s ease; }
     .directory-card:hover .directory-card-action span { transform: translate(2px, -2px); }
     .portal-footer { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4.5rem; padding: 1.2rem 0; border-top: 1px solid var(--portal-line); color: #96a1b4; font-size: .61rem; font-weight: 750; letter-spacing: .12em; }
+    /* Portal refresh */
+    .portal-home { --portal-ink: #152b2a; --portal-muted: #687b78; --portal-line: #dce9e4; --portal-accent: #087f67; background: #f4f8f5; }
+    .portal-topbar { max-width: none; padding: 1rem max(2rem, calc((100vw - 1160px) / 2)); background: rgb(255 255 255 / 88%); border-bottom-color: #e5eee9; }
+    .portal-brand { font-size: .72rem; letter-spacing: .1em; }
+    .portal-brand-mark { width: 2.55rem; height: 2.55rem; border-radius: .85rem; background: #087f67; box-shadow: 0 6px 14px rgb(8 127 103 / 20%); }
+    .portal-status { padding: .55rem .8rem; border: 1px solid var(--portal-line); border-radius: 999px; background: white; }
+    .portal-status > span, .portal-kicker > span { background: #26a77f; }
+    .portal-content { max-width: 1160px; padding: clamp(2.5rem, 6vw, 5rem) 2rem 1.5rem; }
+    .portal-intro { position: relative; overflow: hidden; max-width: none; padding: clamp(2rem, 5vw, 4rem); border-radius: 1.5rem; background: #153c38; color: white; box-shadow: 0 24px 60px rgb(21 60 56 / 15%); }
+    .portal-intro::after { position: absolute; right: 7%; bottom: -12rem; width: 27rem; height: 27rem; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%; box-shadow: 0 0 0 2.5rem rgb(255 255 255 / 4%), 0 0 0 5rem rgb(255 255 255 / 3%); content: ""; pointer-events: none; }
+    .portal-intro .portal-kicker { color: #b4d8cb; }
+    .portal-intro h1 { position: relative; z-index: 1; max-width: 690px; color: white; font-size: clamp(2.8rem, 6vw, 4.7rem); }
+    .portal-intro h1 span { color: #8fe0bd; }
+    .portal-description { position: relative; z-index: 1; max-width: 470px; color: #c2d8d1; }
+    .portal-directory-section { margin-top: clamp(2.5rem, 5vw, 4rem); }
+    .portal-section-heading { margin-bottom: 1rem; }
+    .portal-section-heading h2 { color: var(--portal-ink); font-size: 1.65rem; }
+    .portal-directories { gap: 1.15rem; }
+    .directory-card { position: relative; min-height: 250px; padding: 1.6rem; border-color: #e0ebe5; border-radius: 1.15rem; box-shadow: 0 8px 24px rgb(25 58 48 / 5%); }
+    .directory-card:hover { transform: translateY(-3px); border-color: #8bcab5; box-shadow: 0 18px 36px rgb(25 58 48 / 10%); }
+    .directory-card-icon { width: 3.1rem; height: 3.1rem; background: #e5f5ee; color: #087f67; }
+    .teacher-directory .directory-card-icon { background: #eef2ff; color: #5868c9; }
+    .directory-card-number { color: #84938e; }
+    .directory-card strong { color: var(--portal-ink); font-size: 1.7rem; }
+    .directory-card-action { color: #087f67; }
+    .teacher-directory .directory-card-action { color: #5868c9; }
+    .portal-footer { margin-top: 3rem; border-color: var(--portal-line); }
+    @media (max-width: 640px) {
+        .portal-topbar { padding: .85rem 1.1rem; }
+        .portal-brand { font-size: .62rem; }
+        .portal-status { padding: .4rem .55rem; font-size: .62rem; }
+        .portal-content { padding: 2rem 1rem 1rem; }
+        .portal-intro { padding: 2rem 1.4rem; border-radius: 1.1rem; }
+        .portal-intro::after { right: -14rem; }
+    }
     @media (max-width: 640px) { .portal-topbar { padding: 1rem 1.25rem; } .portal-status { font-size: .7rem; } .portal-content { padding: 3.5rem 1.25rem 1rem; } .portal-directories { grid-template-columns: 1fr; } .directory-card { min-height: 250px; } .portal-section-heading { align-items: flex-start; flex-direction: column; } .portal-footer { margin-top: 3rem; font-size: .55rem; } }
+    @media (max-width: 640px) { .portal-topbar { padding: .85rem 1.1rem; } .portal-brand { font-size: .62rem; } .portal-status { padding: .4rem .55rem; font-size: .62rem; } .portal-content { padding: 2rem 1rem 1rem; } .portal-intro { padding: 2rem 1.4rem; border-radius: 1.1rem; } .portal-intro::after { right: -14rem; } }
     @media (prefers-reduced-motion: reduce) { .directory-card, .directory-card-action span { transition: none; } .directory-card:hover { transform: none; } }
 </style>
 {% endblock %}
