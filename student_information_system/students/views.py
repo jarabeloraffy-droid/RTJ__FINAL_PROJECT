@@ -24,6 +24,14 @@ def student_create(request):
 
 def student_list(request):
     students = Student.objects.all()
+    create_form = StudentForm()
+    show_add_modal = False
+    if request.method == "POST" and request.POST.get("form_action") == "create_student":
+        create_form = StudentForm(request.POST)
+        if create_form.is_valid():
+            create_form.save()
+            return redirect("student_list")
+        show_add_modal = True
     search_query = request.GET.get("q", "").strip()
     course_filter = request.GET.get("course", "")
     year_level_filter = request.GET.get("year_level", "")
@@ -64,6 +72,8 @@ def student_list(request):
             "total_courses": total_courses,
             "total_year_levels": total_year_levels,
             "result_count": result_count,
+            "create_form": create_form,
+            "show_add_modal": show_add_modal,
         },
     )
 

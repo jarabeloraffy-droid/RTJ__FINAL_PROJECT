@@ -3,26 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#29164f">
+    <meta name="theme-color" content="#164653">
     <title>{% block title %}Student Information System{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <style>
         :root {
-            --ink: #281d43;
-            --muted: #817990;
-            --line: #e7e2ee;
+            --ink: #18343b;
+            --muted: #718287;
+            --line: #dce8e8;
             --paper: #fff;
-            --canvas: #fbfaff;
-            --lavender: #f4f1fa;
-            --soft-purple: #eee9f5;
-            --purple: #29164f;
-            --purple-dark: #1d103b;
-            --danger: #c13e66;
-            --shadow: 0 14px 36px rgb(43 25 102 / 7%);
+            --canvas: #f6faf9;
+            --lavender: #eaf3f2;
+            --soft-purple: #deebea;
+            --purple: #164653;
+            --purple-dark: #103640;
+            --danger: #bd5261;
+            --shadow: 0 14px 36px rgb(22 70 83 / 8%);
         }
         * { box-sizing: border-box; }
         body { min-height: 100vh; display: flex; flex-direction: column; color: var(--ink); background: var(--canvas); font-family: Inter, "Segoe UI", Arial, sans-serif; }
-        .site-header { position: fixed; inset: 0 auto 0 0; z-index: 1030; width: 252px; background: #29164f; color: #fff; }
+        .site-header { position: fixed; inset: 0 auto 0 0; z-index: 1030; width: 252px; background: var(--purple); color: #fff; }
         .site-header::before { display: none; }
         .site-header .container { width: auto; max-width: none; margin: 0; padding: 0; }
         main > .container, .site-footer .container { max-width: 1320px; }
@@ -85,6 +85,10 @@
         .form-control, .form-select { border-color: var(--line); border-radius: .7rem; color: var(--ink); }
         .form-control:focus, .form-select:focus { border-color: #8978ad; box-shadow: 0 0 0 .2rem rgb(137 120 173 / 16%); }
         .student-form { max-width: 920px; margin: 0 auto; padding: 1.4rem; }
+        .modal .modal-student-form { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 1rem; background: white; }
+        .modal .modal-student-form .modal-header, .modal .modal-student-form .modal-body, .modal .modal-student-form .modal-footer { padding: 1.2rem 1.4rem; }
+        .modal .modal-student-form .modal-header { border-bottom: 1px solid var(--line); }
+        .modal .modal-student-form .modal-footer { border-top: 1px solid var(--line); }
         .student-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
         .form-field label { display: block; margin-bottom: .45rem; color: var(--ink); font-size: .9rem; font-weight: 650; }
         .required-mark { margin-left: .2rem; color: var(--purple); }
