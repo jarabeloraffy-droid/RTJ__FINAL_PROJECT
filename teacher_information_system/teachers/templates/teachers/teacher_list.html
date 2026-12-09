@@ -8,7 +8,7 @@
             <h1>Teacher Records</h1>
             <p class="page-description">A clear overview of your teacher information.</p>
         </div>
-        <a href="{% url 'teacher_create' %}" class="btn btn-primary add-teacher-button"><span aria-hidden="true">+</span> Add Teacher</a>
+        <button type="button" class="btn btn-primary add-teacher-button" data-bs-toggle="modal" data-bs-target="#addTeacherModal"><span aria-hidden="true">+</span> Add Teacher</button>
     </section>
 
     <section class="summary-grid" aria-label="Teacher summary">
@@ -78,4 +78,28 @@
     </nav>
     {% endif %}
 </div>
+
+<div class="modal fade" id="addTeacherModal" tabindex="-1" aria-labelledby="addTeacherModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <form method="post" action="{% url 'teacher_list' %}" class="teacher-form">
+                {% csrf_token %}
+                <input type="hidden" name="form_action" value="create_teacher">
+                <div class="modal-header">
+                    <div><p class="eyebrow mb-1">TEACHER DIRECTORY</p><h2 class="modal-title fs-5" id="addTeacherModalLabel">Add Teacher</h2></div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="teacher-form-grid">
+                        <div class="form-field"><label for="teacher-id">Teacher ID</label><input id="teacher-id" class="form-control" value="{{ next_teacher_id }}" readonly></div>
+                        {% for field in create_form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark">*</span>{% else %}<span class="optional-mark">(optional)</span>{% endif %}</label>{{ field }}{% for error in field.errors %}<p class="text-danger small mb-0">{{ error }}</p>{% endfor %}</div>{% endfor %}
+                    </div>
+                    {% for error in create_form.non_field_errors %}<p class="text-danger small mt-2 mb-0">{{ error }}</p>{% endfor %}
+                </div>
+                <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save Teacher</button></div>
+            </form>
+        </div>
+    </div>
+</div>
+{% if show_add_modal %}<script>document.addEventListener('DOMContentLoaded', function () { bootstrap.Modal.getOrCreateInstance(document.getElementById('addTeacherModal')).show(); });</script>{% endif %}
 {% endblock %}

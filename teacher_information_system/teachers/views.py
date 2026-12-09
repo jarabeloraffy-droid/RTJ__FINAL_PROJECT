@@ -48,6 +48,14 @@ def teacher_delete(request, pk):
 
 def teacher_list(request):
     teachers = Teacher.objects.all()
+    create_form = TeacherForm()
+    show_add_modal = False
+    if request.method == 'POST' and request.POST.get('form_action') == 'create_teacher':
+        create_form = TeacherForm(request.POST)
+        if create_form.is_valid():
+            create_form.save()
+            return redirect('teacher_list')
+        show_add_modal = True
     search_query = request.GET.get('q', '').strip()
     department_filter = request.GET.get('department', '').strip()
 
@@ -74,4 +82,7 @@ def teacher_list(request):
         'total_teachers': Teacher.objects.count(),
         'total_departments': departments.count(),
         'result_count': result_count,
+        'create_form': create_form,
+        'next_teacher_id': next_teacher_id(),
+        'show_add_modal': show_add_modal,
     })

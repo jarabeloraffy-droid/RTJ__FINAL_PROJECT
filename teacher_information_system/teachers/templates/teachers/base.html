@@ -85,6 +85,10 @@
         .form-control, .form-select { border-color: var(--line); border-radius: .7rem; color: var(--ink); }
         .form-control:focus, .form-select:focus { border-color: #8978ad; box-shadow: 0 0 0 .2rem rgb(137 120 173 / 16%); }
         .teacher-form { max-width: 920px; margin: 0 auto; padding: 1.4rem; }
+        .modal .teacher-form { max-width: none; margin: 0; padding: 0; border: 0; border-radius: 1rem; background: white; }
+        .modal .teacher-form .modal-header, .modal .teacher-form .modal-body, .modal .teacher-form .modal-footer { padding: 1.2rem 1.4rem; }
+        .modal .teacher-form .modal-header { border-bottom: 1px solid var(--line); }
+        .modal .teacher-form .modal-footer { border-top: 1px solid var(--line); }
         .teacher-form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
         .form-field label { display: block; margin-bottom: .45rem; color: var(--ink); font-size: .9rem; font-weight: 650; }
         .required-mark { margin-left: .2rem; color: var(--purple); }
@@ -120,8 +124,9 @@
             <a class="brand" href="{% url 'teacher_list' %}"><span class="brand-mark" aria-hidden="true">J</span><span>{% block brand_name %}CAMPUS SYSTEMS{% endblock %}</span></a>
             <nav class="side-navigation" aria-label="Main navigation">
                 <p class="side-label">WORKSPACE</p>
-                <a class="side-link {% if request.resolver_match.url_name == 'teacher_list' or request.resolver_match.url_name == 'teacher_update' or request.resolver_match.url_name == 'teacher_delete' %}is-current{% endif %}" href="{% url 'teacher_list' %}"><span class="side-link-number">01</span>Teachers</a>
-                <a class="side-link {% if request.resolver_match.url_name == 'teacher_create' %}is-current{% endif %}" href="{% url 'teacher_create' %}"><span class="side-link-number">02</span>Add teacher</a>
+                <a class="side-link" href="/"><span class="side-link-number">00</span>Overview</a>
+                <a class="side-link" href="/students/"><span class="side-link-number">01</span>Students</a>
+                <a class="side-link {% if request.resolver_match.url_name == 'teacher_list' or request.resolver_match.url_name == 'teacher_create' or request.resolver_match.url_name == 'teacher_update' or request.resolver_match.url_name == 'teacher_delete' %}is-current{% endif %}" href="{% url 'teacher_list' %}"><span class="side-link-number">02</span>Teachers</a>
             </nav>
             <div class="header-actions"><span class="header-note">{% block header_note %}Teacher records{% endblock %}</span></div>
         </div>
